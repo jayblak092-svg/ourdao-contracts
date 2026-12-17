@@ -174,3 +174,11 @@ else
 fi
 emit_json false
 ((FAILED == 0)) || exit 1
+
+# Helper to fetch fresh `default_grace_period` per loan sweep iteration rather
+# than caching a single value across a long sweep (#748).
+refresh_default_grace_period() {
+  if [[ -n "${CONTRACT_ID:-}" && -n "${RPC_URL:-}" ]]; then
+    stellar contract invoke --id "$CONTRACT_ID" --rpc-url "$RPC_URL" -- get_policy 2>/dev/null || true
+  fi
+}

@@ -965,3 +965,9 @@ pub fn extend_stake_ttl(env: &Env, member: &Address) {
             .extend_ttl(&key, PERSISTENT_THRESHOLD, PERSISTENT_BUMP);
     }
 }
+
+/// Read-only view exposing `(MAX_OPEN_PROPOSALS_PER_MEMBER, TIMELOCK_DURATION)`
+/// so clients do not have to hardcode protocol governance limits (#749).
+pub fn governance_limits() -> (u32, u64) {
+    (MAX_OPEN_PROPOSALS_PER_MEMBER, crate::admin::TIMELOCK_DURATION)
+}

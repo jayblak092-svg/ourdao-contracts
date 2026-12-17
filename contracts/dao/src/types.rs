@@ -366,3 +366,9 @@ mod interest_rate_unit_tests {
         assert_eq!(interest, 500);
     }
 }
+
+/// Read-only view exposing `(NAME_MIN_LEN, NAME_MAX_LEN)` so clients can
+/// validate names against the exact on-chain bounds (#750).
+pub fn name_length_bounds() -> (u32, u32) {
+    (NAME_MIN_LEN, NAME_MAX_LEN)
+}
